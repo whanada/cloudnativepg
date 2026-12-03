@@ -1,0 +1,33 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: pg-portfolio-backup
+  namespace: pg-portfolio
+spec:
+  retentionPolicy: 30d
+  configuration:
+    destinationPath: s3://pg-portfolio-backup-753226848084-us-east-1/
+    s3Credentials:
+      accessKeyId:
+        name: pg-portfolio-backup-s3
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: pg-portfolio-backup-s3
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: pg-portfolio-daily
+  namespace: pg-portfolio
+spec:
+  schedule: '0 0 0 * * *'
+  immediate: true
+  backupOwnerReference: self
+  cluster:
+    name: pg-portfolio
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io

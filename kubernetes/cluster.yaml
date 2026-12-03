@@ -1,0 +1,38 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-portfolio
+  namespace: pg-portfolio
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.6
+  bootstrap:
+    initdb:
+      database: portfolio
+      owner: portfolio
+  postgresql:
+    parameters:
+      synchronous_commit: 'on'
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: required
+  managed:
+    roles:
+      - name: pgscv
+        ensure: present
+        login: true
+        inRoles: [pg_monitor]
+        passwordSecret:
+          name: pgscv-role
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: pg-portfolio-backup
+  storage:
+    size: 5Gi
+    storageClass: local-path
+  walStorage:
+    size: 2Gi
+    storageClass: local-path

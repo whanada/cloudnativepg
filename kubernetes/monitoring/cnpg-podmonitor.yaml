@@ -1,0 +1,19 @@
+# The Prometheus Operator and matching monitor selectors must already exist.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: pg-portfolio-cnpg
+  namespace: pg-portfolio
+  labels:
+    release: pg-portfolio
+spec:
+  namespaceSelector:
+    matchNames:
+      - pg-portfolio
+  selector:
+    matchLabels:
+      cnpg.io/cluster: pg-portfolio
+  podMetricsEndpoints:
+    - port: metrics
+      interval: 30s
+      path: /metrics
