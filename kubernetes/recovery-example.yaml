@@ -1,0 +1,26 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pg-portfolio-restore
+  namespace: pg-portfolio
+spec:
+  instances: 3
+  storage:
+    storageClass: local-path
+    size: 5Gi
+  walStorage:
+    storageClass: local-path
+    size: 2Gi
+  bootstrap:
+    recovery:
+      source: origin
+      recoveryTarget:
+        targetTime: '2026-12-02 12:00:00+00'
+  externalClusters:
+  - name: origin
+    plugin:
+      name: barman-cloud.cloudnative-pg.io
+      parameters:
+        barmanObjectName: pg-portfolio-backup
+        serverName: pg-portfolio
+  imageName: ghcr.io/cloudnative-pg/postgresql:17.6

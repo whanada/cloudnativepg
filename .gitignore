@@ -1,0 +1,15 @@
+# Local credentials and generated secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+kubeconfig
+.aws/
+secrets/
+*.secret.yaml
+*.secret.yml
+recovery-local.yaml

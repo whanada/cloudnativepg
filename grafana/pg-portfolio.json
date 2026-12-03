@@ -1,0 +1,367 @@
+{
+  "title": "pg-portfolio | CloudNativePG & pgSCV",
+  "uid": "pg-portfolio-cnpg-pgscv",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "tags": [
+    "cloudnativepg",
+    "pgscv",
+    "postgresql"
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Prometheus / Thanos",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {},
+        "refresh": 1
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "CNPG PostgreSQL up",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "cnpg_collector_up{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "CNPG replica lag",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "cnpg_pg_replication_lag{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "CNPG streaming replicas",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "cnpg_pg_replication_streaming_replicas{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "CNPG recovery state",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "cnpg_pg_replication_in_recovery{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "pgSCV exporter up",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=~\".*pgscv.*\",namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "PostgreSQL connections",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "postgres_activity_connections_all_in_flight{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Replication lag by phase",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "postgres_replication_lag_seconds{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Replication lag bytes",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "postgres_replication_lag_bytes{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "WAL generation",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "Bps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(postgres_wal_bytes_total{namespace=\"pg-portfolio\"}[5m])",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "WAL buffer pressure",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(postgres_wal_buffers_full_total{namespace=\"pg-portfolio\"}[5m])",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Locks waiting",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "postgres_locks_not_granted_in_flight{namespace=\"pg-portfolio\"}",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Recovery conflicts",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 40,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(postgres_recovery_conflicts_total{namespace=\"pg-portfolio\"}[5m])",
+          "legendFormat": "{{instance}} {{phase}} {{state}}"
+        }
+      ]
+    }
+  ]
+}
