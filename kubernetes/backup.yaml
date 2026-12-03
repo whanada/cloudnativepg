@@ -6,7 +6,7 @@ metadata:
 spec:
   retentionPolicy: 30d
   configuration:
-    destinationPath: s3://pg-portfolio-backup-753226848084-us-east-1/
+    destinationPath: s3://pg-portfolio-backup-753226848084-us-east-1/observability-new/
     s3Credentials:
       accessKeyId:
         name: pg-portfolio-backup-s3
